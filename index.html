@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cơ Sở Vật Chất - Trường ĐH Khoa Học Huế</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container nav-container">
+                <div class="logo">
+                    <a href="#home" class="logo-link">
+                        <img src="assets/images/logo/logo_husc.jpg" alt="Logo ĐH Khoa Học Huế" class="logo-img" onerror="this.style.display='none'">
+                        <h1>ĐH Khoa Học Huế</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Trang Chủ</a></li>
+                    <li><a href="#facilities" class="nav-link">Cơ Sở Vật Chất</a></li>
+                    <li><a href="#about" class="nav-link">Giới Thiệu</a></li>
+                    <li><a href="#reviews" class="nav-link">Đánh Giá</a></li>
+                    <li><a href="#contact" class="nav-link">Liên Hệ</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button id="themeToggle" class="theme-toggle" title="Đổi chế độ">🌙</button>
+                    <div class="language-select">
+                        <button id="langBtn" class="lang-btn">🌐 VI</button>
+                        <div class="lang-dropdown">
+                            <a href="#" onclick="changeLanguage('vi')">Tiếng Việt</a>
+                            <a href="#" onclick="changeLanguage('en')">English</a>
+                            <a href="#" onclick="changeLanguage('zh')">中文</a>
+                        </div>
+                    </div>
+                    <button id="authBtn" class="btn btn-secondary" onclick="handleAuthClick()">Đăng Nhập</button>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Cơ Sở Vật Chất Phục Vụ Giáo Dục</h2>
+            <p>Khám phá những tiện ích hiện đại tại Trường Đại Học Khoa Học Huế</p>
+            <a href="#facilities" class="btn btn-primary">Khám Phá Ngay</a>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content login-modal">
+            <span class="close" onclick="closeLogin()">&times;</span>
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="auth-tab active" onclick="setAuthMode('login')">Đăng Nhập</button>
+                <button type="button" id="registerTab" class="auth-tab" onclick="setAuthMode('register')">Đăng Ký</button>
+            </div>
+            <h2 id="authModalTitle">Đăng Nhập</h2>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Mật khẩu</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="form-group auth-confirm-password" style="display:none;">
+                    <label for="authConfirmPassword">Xác nhận mật khẩu</label>
+                    <input type="password" id="authConfirmPassword">
+                </div>
+                <button type="submit" class="btn btn-primary" id="authSubmitBtn">Đăng Nhập</button>
+                <p id="loginMessage" class="login-message"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Về Trường ĐH Khoa Học Huế</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>Sứ Mạng:</strong> Trường Đại Học Khoa Học, Đại Học Huế có sứ mạng đào tạo nguồn nhân lực chất lượng cao, nghiên cứu cơ bản và ứng dụng, chuyển giao công nghệ về khoa học tự nhiên, khoa học xã hội - nhân văn và kỹ thuật - công nghệ đáp ứng yêu cầu phát triển đất nước.</p>
+                    <p><strong>Tầm Nhìn:</strong> Đến năm 2030, là trường đại học nghiên cứu đa ngành, đa lĩnh vực tiêu biểu bậc nhất ở miền Trung - Tây Nguyên, là cơ sở đào tạo có uy tín ở Việt Nam và khu vực Đông Nam Á.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <h3>5000+</h3>
+                        <p>Sinh viên</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>200+</h3>
+                        <p>Giảng viên</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>50+</h3>
+                        <p>Phòng học</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section id="facilities" class="facilities">
+        <div class="container">
+            <h2 class="section-title">Danh Mục Cơ Sở Vật Chất</h2>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm cơ sở vật chất..." onkeyup="searchFacilities()">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            <div class="facilities-grid">
+                <!-- Facility Card 1 -->
+                <div class="facility-card" data-facility="phongHoc" data-keywords="phòng học, lớp, classroom">
+                    <div class="facility-icon">📚</div>
+                    <h3>Phòng Học</h3>
+                    <p>50 phòng học hiện đại với sức chứa từ 30-60 sinh viên, trang bị máy chiếu và hệ thống âm thanh.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('phongHoc')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('phongHoc')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('phongHoc')">📄 PDF</button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 2 -->
+                <div class="facility-card" data-facility="phongLab" data-keywords="phòng thực hành, lab, laboratory, hóa học, sinh học">
+                    <div class="facility-icon">🔬</div>
+                    <h3>Phòng Thực Hành</h3>
+                    <p>20 phòng thực hành chuyên biệt cho các ngành Hóa, Sinh, Vật lý với thiết bị hiện đại.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('phongLab')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('phongLab')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('phongLab')">📄 PDF</button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 3 -->
+                <div class="facility-card" data-facility="thuVien" data-keywords="thư viện, library, sách, tài liệu">
+                    <div class="facility-icon">📖</div>
+                    <h3>Thư Viện</h3>
+                    <p>Thư viện lớn với 50,000+ cuốn sách, tạp chí quốc tế và khu vực tự học yên tĩnh.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('thuVien')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('thuVien')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('thuVien')">📄 PDF</button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 4 -->
+                <div class="facility-card" data-facility="phongMay" data-keywords="phòng máy tính, computer, máy, internet">
+                    <div class="facility-icon">💻</div>
+                    <h3>Phòng Máy Tính</h3>
+                    <p>3 phòng máy tính hiện đại với 150+ máy, kết nối internet tốc độ cao.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('phongMay')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('phongMay')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('phongMay')">📄 PDF</button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 5 -->
+                <div class="facility-card" data-facility="phongTheLuc" data-keywords="khu vực thể thao, bóng rổ, bóng chuyền, bóng đá">
+                    <div class="facility-icon">🏀</div>
+                    <h3>Khu vực Thể Thao</h3>
+                    <p>Khu thể thao đa năng với sân bóng rổ, bóng chuyền và bóng đá phục vụ sinh viên.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('phongTheLuc')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('phongTheLuc')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('phongTheLuc')">📄 PDF</button>
+                    </div>
+                </div>
+
+                <!-- Facility Card 6 -->
+                <div class="facility-card" data-facility="canTin" data-keywords="căn tín, canteen, ăn uống, thức ăn">
+                    <div class="facility-icon">🍽️</div>
+                    <h3>Căn Tín Sinh Viên</h3>
+                    <p>Căn tin chính sức chứa 500 chỗ, đồ ăn đa dạng, vệ sinh an toàn thực phẩm đảm bảo.</p>
+                    <div class="facility-actions">
+                        <button class="btn btn-secondary" onclick="showDetail('canTin')">Xem Chi Tiết</button>
+                        <button class="btn btn-secondary" onclick="showGallery('canTin')">📷 Gallery</button>
+                        <button class="btn btn-secondary" onclick="exportPDF('canTin')">📄 PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetail()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="gallery-modal">
+        <span class="gallery-close" onclick="closeGallery()">&times;</span>
+        <div class="gallery-content">
+            <button class="gallery-prev" onclick="prevImage()">&#10094;</button>
+            <img id="galleryImage" src="" alt="Gallery Image">
+            <button class="gallery-next" onclick="nextImage()">&#10095;</button>
+            <button class="gallery-back" onclick="closeGallery()">⟵</button>
+            <p id="galleryCaption"></p>
+        </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="section-title">Đánh Giá Cho Chúng Tôi</h2>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews from SQL sẽ được hiển thị ở đây -->
+            </div>
+            <div class="review-actions">
+                <button id="loadMoreReviewsBtn" class="btn btn-secondary">Xem thêm</button>
+            </div>
+            <div class="review-form-container">
+                <h3>Viết đánh giá của bạn</h3>
+                <form id="reviewForm">
+                    <div class="form-group">
+                        <label for="reviewName">Họ và Tên *</label>
+                        <input type="text" id="reviewName" name="reviewName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewEmail">Email *</label>
+                        <input type="email" id="reviewEmail" name="reviewEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewRating">Đánh giá *</label>
+                        <select id="reviewRating" name="reviewRating" required>
+                            <option value="">-- Chọn sao --</option>
+                            <option value="5">⭐⭐⭐⭐⭐</option>
+                            <option value="4">⭐⭐⭐⭐</option>
+                            <option value="3">⭐⭐⭐</option>
+                            <option value="2">⭐⭐</option>
+                            <option value="1">⭐</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewMessage">Nội dung đánh giá *</label>
+                        <textarea id="reviewMessage" name="reviewMessage" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Gửi Đánh Giá</button>
+                    <p id="reviewFeedback" class="review-feedback"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Đăng Ký Nhận Tin Tức</h2>
+            <p>Nhận thông tin mới nhất về các sự kiện, tham quan trường</p>
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="Nhập email của bạn..." required>
+                <button onclick="subscribeNewsletter()" class="btn btn-primary">Đăng Ký</button>
+            </div>
+            <p id="newsletterMessage"></p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Liên Hệ Với Chúng Tôi</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h4>📍 Địa Chỉ</h4>
+                        <p>77 Nguyễn Huệ, Phường Thuận Hóa, Thành phố Huế</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📞 Điện Thoại</h4>
+                        <p>+84 (0234) 3823290</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>✉️ Email</h4>
+                        <p>husc@hueuni.edu.vn</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🕐 Giờ Làm Việc</h4>
+                        <p>Thứ Hai - Thứ Sáu: 7:30 - 17:00<br>Thứ Bảy: 7:30 - 12:00</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🔗 Mạng Xã Hội</h4>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/husc.edu.vn" target="_blank" rel="noopener noreferrer" title="Facebook"> 
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2v-2.9h2.2V9.3c0-2.1 1.2-3.3 3-3.3.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.5h2.3l-.4 2.9h-1.9v7A10 10 0 0 0 22 12z"/></svg>
+                                <span class="visually-hidden">Facebook</span>
+                            </a>
+                            <a href="https://husc.edu.vn/" target="_blank" rel="noopener noreferrer" title="Website trường">🌐 Website</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <h4>📍 Vị Trí Trường</h4>
+                    <iframe 
+                        width="100%" 
+                        height="300" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3829.3841373928127!2d107.58867!3d16.463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3141a103b3b3b3b3%3A0x123456789abcdef0!2z77 Nguy\u1ec5n Hu\u1ec7, Ph\u01b0\u1eddng Thu\u1eadn H\u00f3a, Thành phố Huế, Thừa Thiên Huế!5e0!3m2!1svi!2s!4v1714989202080" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Họ và Tên *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Số Điện Thoại</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Chủ Đề *</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">-- Chọn Chủ Đề --</option>
+                            <option value="thamQuan">Yêu Cầu Tham Quan</option>
+                            <option value="hoiTro">Hỏi Về Hỗ Trợ</option>
+                            <option value="phanhoi">Phản Hồi Ý Kiến</option>
+                            <option value="khac">Khác</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Nội Dung *</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Gửi Tin Nhắn</button>
+                        <button type="button" onclick="exportContactPDF()" class="btn btn-secondary">📄 Xuất PDF</button>
+                    </div>
+                    <p id="contactMessage"></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 Trường Đại Học Khoa Học Huế. Tất cả quyền được bảo lưu.</p>
+                <div class="footer-links">
+                    <a href="https://husc.edu.vn/" target="_blank" rel="noopener noreferrer" class="footer-link">Website trường</a>
+                    <a href="https://www.facebook.com/husc.edu.vn" target="_blank" rel="noopener noreferrer" class="footer-link footer-fb">
+                        <!-- Facebook SVG icon -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2.2v-2.9h2.2V9.3c0-2.1 1.2-3.3 3-3.3.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2v1.5h2.3l-.4 2.9h-1.9v7A10 10 0 0 0 22 12z"/></svg>
+                        <span class="visually-hidden">Facebook</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
